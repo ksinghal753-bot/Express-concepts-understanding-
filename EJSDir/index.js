@@ -14,11 +14,20 @@ app.get("/", (req, res) => {
 
 //Instagram activity
 app.get("/ig/:username", (req, res) => {
-    //loops in ejs -> print the lsit of followers
-    const followers = ["adam", "bob", "steve"];
-    let {username} =req.params;
-    res.render("instagram.ejs",{ username, followers});
+    //for instagram page with ejs
+    let {username} = req.params;
+    const instaData= require("./data.json");
+    const data= istaData[username];
+    console.log(data);
+    res.render("instagram.ejs", { data: instaData[username] });
 });
+
+//app.get("/ig/:username", (req, res) => {
+    //loops in ejs -> print the lsit of followers
+    //const followers = ["adam", "bob", "steve"];
+    //let {username} =req.params;
+    //res.render("instagram.ejs",{ username, followers});
+//});
 
 app.get("/hello", (req, res) => {
     res.send("hello");
