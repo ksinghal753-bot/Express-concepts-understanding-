@@ -1,0 +1,28 @@
+//Undrstanding EJS (Embedded JavaScript) template engine in Express.js
+
+const express =  require("express");
+const app = express(); //server side web app
+const path = require("path"); //path module is used to join the path of the views folder in the root directory
+const port = 3000;
+
+app.set("view engine", "ejs"); //setting view engine to ejs and this views engine helps to find the views folder and render the ejs files from it
+app.set("views", path.join(_dirname, "/views")); //setting the views folder path to the views folder in the root directory
+
+app.get("/", (req, res) => {
+    res.render("home.ejs");
+});
+
+app.get("/hello", (req, res) => {
+    res.send("hello");
+});
+
+//Passing data to the ejs file from the server side using render method
+app.get("/rolldice", (req, res) => {
+    let diceVal= Math.floor(Math.random() * 6) + 1; //assuming that this data comes from database
+    res.render("rolldice.ejs", { num : diceVal}); //passing a random number between 1 and 6 to the ejs file
+});
+
+app.listen(port, () => {
+    console.log(`app listening on port ${port}`);
+});
+
