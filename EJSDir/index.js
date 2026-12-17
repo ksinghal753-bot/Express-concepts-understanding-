@@ -18,8 +18,11 @@ app.get("/ig/:username", (req, res) => {
     let {username} = req.params;
     const instaData= require("./data.json");
     const data= istaData[username];
-    console.log(data);
-    res.render("instagram.ejs", { data: instaData[username] });
+    if(data){
+        res.render("instagram.ejs", { data: instaData[username] });
+    } else{
+        res.render("error.ejs");
+    } 
 });
 
 //app.get("/ig/:username", (req, res) => {
