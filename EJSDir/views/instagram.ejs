@@ -6,9 +6,19 @@
     <title>Instagram</title>
 </head>
 <body>
-    <h2>This page belong to <%= username %></h2>
+    <h2>This page belong to @<%= username %></h2>
     <button>Follow</button>
     <button>Message</button>
+
+    //loops in ejs -> print the lsit of followers
+    <h3>Accounts that follow you : </h3>
+    <ul>
+        <% for(let name of followers){ %>
+        <li><%= name %></li>
+        <% } %>
+    </ul>
 </body>
 </html>
 
+
+    
