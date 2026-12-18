@@ -3,7 +3,7 @@
 const express =  require("express");
 const app = express(); //server side web app
 const path = require("path"); //path module is used to join the path of the views folder in the root directory
-const port = 3000;
+const port = 8080;
 
 //serving static files
 app.use(express.static(path.join(__dirname, "/public/js"))); //this line of code is used to serve static files like css, js, images etc. from the public folder in the root directory
