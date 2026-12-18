@@ -4,18 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instagram</title>
-    <style>
-        img{
-            height:100px;
-            width:100px;
-        }
-    </style>
+
+    <link rel=""stylesheet" href="/public/css/style.css"> 
 </head>
 <body>
-    //Instagram page with ejs
+    
     <h2>This page belong to @<%= data.name %></h2>
     
-    //<h2>This page belong to @<%= username %></h2>
     <button>Follow</button>
     <button>Message</button>
 
@@ -31,15 +26,8 @@
     <% } %>
 
 
-    //loops in ejs -> print the lsit of followers
-    //<h3>Accounts that follow you : </h3>
-    //<ul>
-      //  <% for(let name of followers){ %>
-        //<li><%= name %></li>
-        //<% } %>
-    //</ul>
-
 </body>
+<script src="/app.js"></script>
 </html>
 
 

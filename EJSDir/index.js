@@ -5,8 +5,12 @@ const app = express(); //server side web app
 const path = require("path"); //path module is used to join the path of the views folder in the root directory
 const port = 3000;
 
+//serving static files
+app.use(express.static(path.join(__dirname, "/public/js"))); //this line of code is used to serve static files like css, js, images etc. from the public folder in the root directory
+app.use(express.static(path.join(__dirname, "/public/css"))); //this line of code is used to serve static files like css, js, images etc. from the public folder in the root directory
+
 app.set("view engine", "ejs"); //setting view engine to ejs and this views engine helps to find the views folder and render the ejs files from it
-app.set("views", path.join(_dirname, "/views")); //setting the views folder path to the views folder in the root directory
+app.set("views", path.join(__dirname, "/views")); //setting the views folder path to the views folder in the root directory
 
 app.get("/", (req, res) => {
     res.render("home.ejs");
@@ -17,7 +21,7 @@ app.get("/ig/:username", (req, res) => {
     //for instagram page with ejs
     let {username} = req.params;
     const instaData= require("./data.json");
-    const data= istaData[username];
+    const data= instaData[username];
     if(data){
         res.render("instagram.ejs", { data: instaData[username] });
     } else{
